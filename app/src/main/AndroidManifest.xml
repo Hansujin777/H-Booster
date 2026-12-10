@@ -10,12 +10,26 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Focus mode: Do Not Disturb while playing (granted by the user in Settings). -->
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
 
     <!-- Needed on Android 11+ to read whether PUBG Mobile Flash is installed. -->
     <queries>
         <package android:name="com.tencent.igfit" />
         <!-- Shizuku manager app: install state and launch intent. -->
         <package android:name="moe.shizuku.privileged.api" />
+        <!-- Boost list: apps with a launcher icon, plus launchers and keyboards to exclude them. -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.HOME" />
+        </intent>
+        <intent>
+            <action android:name="android.view.InputMethod" />
+        </intent>
     </queries>
 
     <application

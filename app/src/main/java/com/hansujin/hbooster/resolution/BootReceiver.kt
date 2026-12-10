@@ -20,6 +20,8 @@ class BootReceiver : BroadcastReceiver() {
         val pending = goAsync()
         c.appScope.launch {
             try {
+                // DND survives a reboot; restoring it does not need Shizuku.
+                c.focusController.restore("setelah boot")
                 val lowered = c.settings.lowered.first()
                 c.eventLog.add("BOOT selesai, flag sedang diturunkan=${lowered != null}")
                 if (lowered != null) {

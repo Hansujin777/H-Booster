@@ -52,6 +52,10 @@ class GameWatcherService : Service() {
         private val _gameInForeground = MutableStateFlow(false)
         val gameInForeground: StateFlow<Boolean> = _gameInForeground.asStateFlow()
 
+        /** Until this time (currentTimeMillis) the game counts as "starting": no restore. */
+        @Volatile
+        var graceUntilMs: Long = 0L
+
         fun start(context: Context) {
             ContextCompat.startForegroundService(context, Intent(context, GameWatcherService::class.java))
         }
@@ -113,7 +117,10 @@ class GameWatcherService : Service() {
         scope.cancel()
         c.eventLog.add("SERVICE berhenti")
         // App scope outlives the service; if the process dies instead, the watchdog restores.
-        c.appScope.launch { c.resolutionController.restore("service berhenti") }
+        c.appScope.launch {
+            c.focusController.restore("service berhenti")
+            c.resolutionController.restore("service berhenti")
+        }
         super.onDestroy()
     }
 
@@ -128,6 +135,7 @@ class GameWatcherService : Service() {
         var leftSince: Long? = null
         var nextApplyAt = 0L
         var nextRestoreAt = 0L
+        var focusTried = false
         val event = UsageEvents.Event()
 
         while (currentCoroutineContext().isActive) {
@@ -165,12 +173,26 @@ class GameWatcherService : Service() {
                         }
                     }
                 }
-            } else if (lowered != null && now >= nextRestoreAt) {
-                val since = leftSince ?: now.also { leftSince = it }
-                if (now - since >= LEAVE_DEBOUNCE_MS) {
-                    val ok = c.resolutionController.restore("game keluar dari foreground ($foregroundPkg)")
-                    leftSince = null
-                    if (!ok) nextRestoreAt = now + RETRY_MS
+                // Once per game visit, so a user who turns DND off mid-game is not overridden.
+                if (!focusTried && c.settings.focusMode.first()) {
+                    focusTried = true
+                    c.focusController.enable()
+                }
+            } else if (now < graceUntilMs) {
+                // Boost & Play: the game is still starting.
+                leftSince = null
+            } else {
+                val dndOurs = c.settings.dndPrevious.first() != null
+                if ((lowered != null || dndOurs || focusTried) && now >= nextRestoreAt) {
+                    val since = leftSince ?: now.also { leftSince = it }
+                    if (now - since >= LEAVE_DEBOUNCE_MS) {
+                        val reason = "game keluar dari foreground ($foregroundPkg)"
+                        focusTried = false
+                        c.focusController.restore(reason)
+                        val ok = lowered == null || c.resolutionController.restore(reason)
+                        leftSince = null
+                        if (!ok) nextRestoreAt = now + RETRY_MS
+                    }
                 }
             }
 
@@ -181,11 +203,12 @@ class GameWatcherService : Service() {
 
     private suspend fun updateNotification() {
         val lowered = c.settings.lowered.first()
-        val text = if (lowered != null) {
+        val base = if (lowered != null) {
             getString(R.string.service_text_lowered, lowered.width, lowered.height, lowered.densityDpi)
         } else {
             getString(R.string.service_text_watching_preset, c.settings.presetPercent.first())
         }
+        val text = if (c.settings.dndPrevious.first() != null) base + getString(R.string.service_text_dnd_suffix) else base
         if (text == lastNotificationText) return
         lastNotificationText = text
         getSystemService(NotificationManager::class.java)

@@ -11,6 +11,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.lifecycleScope
 import com.hansujin.hbooster.resolution.GameWatcherService
+import com.hansujin.hbooster.ui.boost.BoostScreen
 import com.hansujin.hbooster.ui.dashboard.DashboardScreen
 import com.hansujin.hbooster.ui.debug.DebugScreen
 import com.hansujin.hbooster.ui.resolution.ResolutionScreen
@@ -19,7 +20,7 @@ import com.hansujin.hbooster.util.hasUsageAccess
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
-private enum class Screen { DASHBOARD, RESOLUTION, DEBUG }
+private enum class Screen { DASHBOARD, RESOLUTION, BOOST, DEBUG }
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -33,8 +34,10 @@ class MainActivity : ComponentActivity() {
                     Screen.DASHBOARD -> DashboardScreen(
                         onOpenDebug = { screen = Screen.DEBUG },
                         onOpenResolution = { screen = Screen.RESOLUTION },
+                        onOpenBoost = { screen = Screen.BOOST },
                     )
                     Screen.RESOLUTION -> ResolutionScreen(onBack = { screen = Screen.DASHBOARD })
+                    Screen.BOOST -> BoostScreen(onBack = { screen = Screen.DASHBOARD })
                     Screen.DEBUG -> DebugScreen(onBack = { screen = Screen.DASHBOARD })
                 }
             }

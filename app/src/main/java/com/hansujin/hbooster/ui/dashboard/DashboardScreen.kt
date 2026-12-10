@@ -18,6 +18,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -38,17 +39,28 @@ import com.hansujin.hbooster.domain.GameAppInfo
 import com.hansujin.hbooster.domain.RamInfo
 import com.hansujin.hbooster.domain.ThermalInfo
 import com.hansujin.hbooster.domain.ThermalLevel
-import java.util.Locale
-
-private val ID_LOCALE: Locale = Locale.forLanguageTag("id-ID")
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import com.hansujin.hbooster.ui.boost.BoostAndPlayButton
+import com.hansujin.hbooster.ui.boost.BoostUiState
+import com.hansujin.hbooster.ui.boost.BoostViewModel
+import com.hansujin.hbooster.ui.boost.ResultBlock
+import com.hansujin.hbooster.util.ID_LOCALE
+import com.hansujin.hbooster.util.formatBytes
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DashboardScreen(
     onOpenDebug: () -> Unit,
     onOpenResolution: () -> Unit,
+    onOpenBoost: () -> Unit,
     viewModel: DashboardViewModel = viewModel(factory = DashboardViewModel.Factory),
+    boostViewModel: BoostViewModel = viewModel(factory = BoostViewModel.Factory),
 ) {
+    val boost by boostViewModel.state.collectAsStateWithLifecycle()
+    LifecycleResumeEffect(Unit) {
+        boostViewModel.refresh()
+        onPauseOrDispose { }
+    }
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val shizukuStatus by viewModel.shizukuStatus.collectAsStateWithLifecycle()
     val resolution by viewModel.resolutionSummary.collectAsStateWithLifecycle()
@@ -90,6 +102,7 @@ fun DashboardScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             ShizukuCard(shizukuStatus, viewModel::requestShizukuPermission)
+            BoostCard(boost, boostViewModel::boostAndPlay, onOpenBoost)
             ResolutionSummaryCard(resolution, onOpenResolution)
             DisplayCard(state.display)
             RamCard(state.ram)
@@ -201,14 +214,6 @@ private fun GameCard(info: GameAppInfo?) = InfoCard(R.string.card_game) {
     }
 }
 
-private fun formatBytes(bytes: Long): String {
-    val gb = bytes / (1024.0 * 1024.0 * 1024.0)
-    return if (gb >= 1.0) {
-        String.format(ID_LOCALE, "%.2f GB", gb)
-    } else {
-        String.format(ID_LOCALE, "%.0f MB", bytes / (1024.0 * 1024.0))
-    }
-}
 
 @Composable
 private fun ResolutionSummaryCard(summary: ResolutionSummary, onOpen: () -> Unit) = InfoCard(R.string.card_resolution) {
@@ -228,4 +233,13 @@ private fun ResolutionSummaryCard(summary: ResolutionSummary, onOpen: () -> Unit
         if (lowered == null) Color(0xFF81C784) else Color(0xFFFFD54F),
     )
     Button(onClick = onOpen) { Text(stringResource(R.string.open_resolution)) }
+}
+
+@Composable
+private fun BoostCard(state: BoostUiState, onBoostAndPlay: () -> Unit, onOpen: () -> Unit) = InfoCard(R.string.card_boost) {
+    InfoRow(R.string.boost_selected_count, state.selected.size.toString())
+    InfoRow(R.string.focus_mode, stringResource(if (state.focusMode) R.string.on else R.string.off))
+    BoostAndPlayButton(state, onBoostAndPlay)
+    state.lastResult?.let { ResultBlock(it) }
+    OutlinedButton(onClick = onOpen) { Text(stringResource(R.string.open_boost)) }
 }

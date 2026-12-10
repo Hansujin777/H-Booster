@@ -1,7 +1,7 @@
 # Progres H-Booster
 
 ## Status
-- Tahap saat ini: 5 (aplikasi latar, mode fokus, Boost & Play). Tahap 4 lulus 2026-12-10; Tahap 3 dilewati (Jalur A tidak didukung).
+- Tahap saat ini: 6 (rapikan dan rilis). Tahap 5 lulus 2026-12-10; Tahap 3 dilewati (Jalur A tidak didukung).
 - Jalur resolusi: **B** (`wm size` + `wm density`). Jalur A ditolak sistem untuk com.tencent.igfit.
 
 ## Hasil uji manual di HP (isi di Tahap 0)
@@ -28,7 +28,7 @@
 | 2 Integrasi Shizuku | lulus | 2026-12-10 | Kartu status 4 keadaan, minta izin, layar debug (judul 5x) cocok dengan `wm size`/`wm density` laptop; tidak crash saat Shizuku dimatikan/dinyalakan ulang. |
 | 3 Resolusi Jalur A | dilewati | 2026-12-10 | Jalur A tidak didukung: "Game mode: 2 not supported by com.tencent.igfit". |
 | 4 Jalur B + pengaman | lulus | 2026-12-10 | Preset 65% (468x1040/195) turun saat PUBG Flash di depan, kembali ~2 dtk setelah keluar. Reset di app, Tile (juga saat app di-force-stop), tombol Reset notifikasi, uji force-stop (watchdog) dan uji restart semuanya lulus. |
-| 5 Aplikasi latar, mode fokus, Boost & Play | belum | | |
+| 5 Aplikasi latar, mode fokus, Boost & Play | lulus | 2026-12-10 | Daftar aplikasi 1 jam terakhir (tanpa sistem/Shizuku/launcher/keyboard/game/H-Booster), force-stop + RAM sebelum/sesudah, DND nyala saat game dan kembali setelahnya (tidak menimpa perubahan manual), Boost & Play satu ketukan membuka game dengan resolusi+DND aktif, semua kembali normal setelah game ditutup; Tile ikut mengembalikan DND. |
 | 6 Rapikan dan rilis | belum | | |
 
 ## Hasil uji performa (preset vs kesan FPS vs suhu)
@@ -81,3 +81,16 @@
   Foreground service tipe `specialUse`. Butuh izin Usage Access dan notifikasi.
 - 2026-12-10 (Tahap 4): crash handler belum diuji langsung (tidak ada cara memicu crash tanpa kode khusus);
   jalur yang sama dengan uji force-stop (watchdog) tetap menjadi pengaman.
+- 2026-12-10 (Tahap 5): daftar aplikasi dari `UsageStatsManager.queryEvents` (1 jam). Visibilitas paket lewat
+  `<queries>` intent LAUNCHER/HOME/InputMethod, tanpa `QUERY_ALL_PACKAGES`. Force-stop memakai
+  `am force-stop <pkg>` via Shizuku; nama paket divalidasi regex dan dicek ulang (bukan sistem/dikecualikan)
+  sebelum dikirim ke shell. Pilihan centang disimpan di DataStore; Boost & Play hanya menghentikan yang
+  dicentang DAN masih ada di daftar 1 jam terakhir.
+- 2026-12-10 (Tahap 5): mode fokus memakai `NotificationManager.setInterruptionFilter(PRIORITY)` (izin
+  Akses Jangan Ganggu, tanpa Shizuku). Filter semula disimpan sebelum DND dinyalakan; dikembalikan hanya jika
+  filter masih PRIORITY (perubahan manual pengguna tidak ditimpa). Jika DND sudah aktif dari pengguna, tidak
+  diubah. Pemulihan DND: game keluar, service berhenti, Reset/Tile/notifikasi, boot, proses app dimulai.
+  DND tidak dijaga watchdog shell (tidak berbahaya; pulih saat app dibuka lagi).
+- 2026-12-10 (Tahap 5): Boost & Play menerapkan resolusi SEBELUM membuka game (game mulai langsung di
+  resolusi rendah, tanpa resize saat berjalan), dengan jeda 15 dtk agar service tidak restore selama game
+  dibuka. Boost & Play menyalakan Mode otomatis dan membiarkannya aktif.

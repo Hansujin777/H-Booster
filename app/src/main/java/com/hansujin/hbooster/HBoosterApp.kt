@@ -1,10 +1,13 @@
 package com.hansujin.hbooster
 
 import android.app.Application
+import com.hansujin.hbooster.boost.AppKiller
 import com.hansujin.hbooster.data.DeviceInfoRepository
+import com.hansujin.hbooster.data.RecentAppsRepository
 import com.hansujin.hbooster.data.SettingsStore
 import com.hansujin.hbooster.domain.DefaultDisplay
 import com.hansujin.hbooster.domain.ShizukuStatus
+import com.hansujin.hbooster.focus.FocusModeController
 import com.hansujin.hbooster.resolution.GameWatcherService
 import com.hansujin.hbooster.resolution.Notifications
 import com.hansujin.hbooster.resolution.ResolutionController
@@ -25,6 +28,9 @@ class AppContainer(app: Application) {
     val shizukuManager = ShizukuManager(app)
     val settings = SettingsStore(app)
     val resolutionController = ResolutionController(app, shizukuManager, settings, eventLog)
+    val focusController = FocusModeController(app, settings, eventLog)
+    val recentAppsRepository = RecentAppsRepository(app)
+    val appKiller = AppKiller(app, shizukuManager, recentAppsRepository, eventLog)
 }
 
 class HBoosterApp : Application() {
@@ -38,6 +44,14 @@ class HBoosterApp : Application() {
         installCrashHandler()
         saveDefaultDisplayOnce()
         watchShizukuForRecovery()
+        recoverFocusMode()
+    }
+
+    /** A fresh process has no watcher yet: DND left on by a killed process goes back. */
+    private fun recoverFocusMode() {
+        container.appScope.launch {
+            if (!GameWatcherService.running.value) container.focusController.restore("pemulihan saat aplikasi dimulai")
+        }
     }
 
     /** On a crash, restore the display before the process dies (the watchdog is the backup). */

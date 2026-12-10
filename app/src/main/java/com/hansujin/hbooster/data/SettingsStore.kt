@@ -7,6 +7,7 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.hansujin.hbooster.domain.DefaultDisplay
 import com.hansujin.hbooster.domain.TargetResolution
@@ -35,6 +36,14 @@ class SettingsStore(context: Context) {
         val LOWERED_H = intPreferencesKey("lowered_height")
         val LOWERED_DPI = intPreferencesKey("lowered_density")
         val LOWERED_PERCENT = intPreferencesKey("lowered_percent")
+
+        /** Packages checked in the Boost screen. */
+        val BOOST_SELECTED = stringSetPreferencesKey("boost_selected")
+        val FOCUS_MODE = booleanPreferencesKey("focus_mode")
+
+        /** Set when H-Booster turned DND on; holds the interruption filter to go back to. */
+        val DND_ACTIVE = booleanPreferencesKey("dnd_active")
+        val DND_PREVIOUS = intPreferencesKey("dnd_previous_filter")
     }
 
     private val data: Flow<Preferences> = store.data.catch { e ->
@@ -99,5 +108,33 @@ class SettingsStore(context: Context) {
 
     suspend fun clearLowered() {
         store.edit { it[Keys.LOWERED] = false }
+    }
+
+    val boostSelected: Flow<Set<String>> = data.map { it[Keys.BOOST_SELECTED] ?: emptySet() }.distinctUntilChanged()
+
+    suspend fun setBoostSelected(packages: Set<String>) {
+        store.edit { it[Keys.BOOST_SELECTED] = packages }
+    }
+
+    val focusMode: Flow<Boolean> = data.map { it[Keys.FOCUS_MODE] ?: false }.distinctUntilChanged()
+
+    suspend fun setFocusMode(enabled: Boolean) {
+        store.edit { it[Keys.FOCUS_MODE] = enabled }
+    }
+
+    /** The filter to restore when H-Booster turned DND on, otherwise null. */
+    val dndPrevious: Flow<Int?> = data.map { p ->
+        if (p[Keys.DND_ACTIVE] == true) p[Keys.DND_PREVIOUS] else null
+    }.distinctUntilChanged()
+
+    suspend fun setDndActive(previousFilter: Int) {
+        store.edit {
+            it[Keys.DND_ACTIVE] = true
+            it[Keys.DND_PREVIOUS] = previousFilter
+        }
+    }
+
+    suspend fun clearDnd() {
+        store.edit { it[Keys.DND_ACTIVE] = false }
     }
 }

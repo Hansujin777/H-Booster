@@ -139,4 +139,39 @@
     <!-- Debug: event log -->
     <string name="debug_event_log">Log kejadian (terbaru di atas)</string>
     <string name="debug_clear_log">Hapus log</string>
+
+    <!-- Boost -->
+    <string name="card_boost">Boost &amp; Play</string>
+    <string name="boost_selected_count">Aplikasi dicentang</string>
+    <string name="open_boost">Atur boost</string>
+    <string name="boost_title">Boost</string>
+    <string name="section_recent_apps">Aplikasi dipakai 1 jam terakhir</string>
+    <string name="recent_apps_desc">Centang aplikasi yang ingin dihentikan (force-stop). Aplikasi sistem, Shizuku, launcher, keyboard, PUBG Flash, dan H-Booster tidak ditampilkan.</string>
+    <string name="force_stop_warning">Aplikasi yang dihentikan tidak menerima pesan/notifikasi sampai dibuka lagi (mis. WhatsApp).</string>
+    <string name="recent_apps_need_usage">Butuh izin Usage Access untuk membaca daftar aplikasi.</string>
+    <string name="recent_apps_empty">Tidak ada aplikasi pengguna yang dipakai 1 jam terakhir.</string>
+    <string name="used_just_now">Baru saja dipakai</string>
+    <string name="used_minutes_ago">Dipakai %1$d menit lalu</string>
+    <string name="force_stop_selected">Force-stop terpilih (%1$d)</string>
+    <string name="refresh">Muat ulang</string>
+    <string name="force_stop_result">Dihentikan: %1$d · Gagal: %2$d · Dilewati: %3$d</string>
+    <string name="ram_before">RAM tersedia sebelum</string>
+    <string name="ram_after">RAM tersedia sesudah</string>
+    <string name="ram_delta">Selisih</string>
+    <string name="ram_delta_note">Diukur ±2 detik setelah force-stop, apa adanya. Sistem bisa memakai ulang memori ini kapan saja.</string>
+    <string name="section_focus">Mode fokus</string>
+    <string name="focus_mode">Mode fokus (Jangan Ganggu)</string>
+    <string name="focus_desc">Saat PUBG Flash di depan, Jangan Ganggu dinyalakan (Prioritas: alarm dan kontak prioritas tetap masuk). Dikembalikan ke mode semula setelah game ditutup. Jika Anda mengubah Jangan Ganggu sendiri, pilihan Anda tidak ditimpa.</string>
+    <string name="perm_dnd">Akses Jangan Ganggu</string>
+    <string name="dnd_state">Jangan Ganggu oleh H-Booster</string>
+    <string name="dnd_on_by_us">Aktif</string>
+    <string name="dnd_off_by_us">Tidak aktif</string>
+    <string name="boost_and_play">Boost &amp; Play</string>
+    <string name="bp_desc">Satu ketukan: force-stop aplikasi yang dicentang → Jangan Ganggu (jika mode fokus aktif) → terapkan preset resolusi → nyalakan mode otomatis → buka PUBG Flash. Semua dikembalikan setelah game ditutup; mode otomatis tetap aktif.</string>
+    <string name="bp_need_game">PUBG Flash tidak terpasang.</string>
+    <string name="bp_need_shizuku">Shizuku belum siap.</string>
+    <string name="bp_need_usage">Butuh izin Usage Access (layar Resolusi atau Boost).</string>
+    <string name="bp_need_dnd">Mode fokus aktif tapi izin Akses Jangan Ganggu belum diberikan.</string>
+    <string name="bp_started">PUBG Flash dibuka.</string>
+    <string name="service_text_dnd_suffix"> · Jangan Ganggu aktif</string>
 </resources>
