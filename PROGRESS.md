@@ -2,6 +2,7 @@
 
 ## Status
 - Tahap saat ini: selesai (v0.1.0). Tahap 6 lulus 2026-12-10; Tahap 3 dilewati (Jalur A tidak didukung).
+- Rilis: v0.1.0 di https://github.com/Hansujin777/H-Booster/releases/tag/v0.1.0 (repo publik).
 - Jalur resolusi: **B** (`wm size` + `wm density`). Jalur A ditolak sistem untuk com.tencent.igfit.
 
 ## Hasil uji manual di HP (isi di Tahap 0)
@@ -104,3 +105,5 @@
 - 2026-12-10 (Tahap 6): string di strings.xml yang memuat `"` wajib di-escape (`\"`), kalau tidak Android membuangnya.
 - 2026-12-10 (Tahap 6): APK release dan debug beda tanda tangan: pindah antar keduanya butuh `adb uninstall`
   (setelan, log, izin Shizuku/Usage Access/DND ikut hilang).
+- 2026-12-10 (Tahap 6): sebelum push publik, email author/committer semua commit ditulis ulang ke email noreply
+  GitHub; `user.email` repo ini diset ke noreply agar commit berikutnya tidak memuat email pribadi.
