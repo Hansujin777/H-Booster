@@ -3,6 +3,7 @@ package com.hansujin.hbooster.shell
 import android.content.ComponentName
 import android.content.Context
 import android.content.ServiceConnection
+import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.os.Binder
 import android.os.Build
@@ -53,7 +54,7 @@ class ShizukuManager(context: Context) {
             // Daemon: the service survives the app process, so the watchdog can restore the display.
             .daemon(true)
             .processNameSuffix("shell")
-            .debuggable(true)
+            .debuggable(appContext.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0)
             // Changes on every APK install, so Shizuku never keeps running old service code.
             .version(apkVersionTag())
     }

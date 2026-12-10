@@ -1,7 +1,7 @@
 # Progres H-Booster
 
 ## Status
-- Tahap saat ini: 6 (rapikan dan rilis). Tahap 5 lulus 2026-12-10; Tahap 3 dilewati (Jalur A tidak didukung).
+- Tahap saat ini: selesai (v0.1.0). Tahap 6 lulus 2026-12-10; Tahap 3 dilewati (Jalur A tidak didukung).
 - Jalur resolusi: **B** (`wm size` + `wm density`). Jalur A ditolak sistem untuk com.tencent.igfit.
 
 ## Hasil uji manual di HP (isi di Tahap 0)
@@ -29,7 +29,7 @@
 | 3 Resolusi Jalur A | dilewati | 2026-12-10 | Jalur A tidak didukung: "Game mode: 2 not supported by com.tencent.igfit". |
 | 4 Jalur B + pengaman | lulus | 2026-12-10 | Preset 65% (468x1040/195) turun saat PUBG Flash di depan, kembali ~2 dtk setelah keluar. Reset di app, Tile (juga saat app di-force-stop), tombol Reset notifikasi, uji force-stop (watchdog) dan uji restart semuanya lulus. |
 | 5 Aplikasi latar, mode fokus, Boost & Play | lulus | 2026-12-10 | Daftar aplikasi 1 jam terakhir (tanpa sistem/Shizuku/launcher/keyboard/game/H-Booster), force-stop + RAM sebelum/sesudah, DND nyala saat game dan kembali setelahnya (tidak menimpa perubahan manual), Boost & Play satu ketukan membuka game dengan resolusi+DND aktif, semua kembali normal setelah game ditutup; Tile ikut mengembalikan DND. |
-| 6 Rapikan dan rilis | belum | | |
+| 6 Rapikan dan rilis | lulus | 2026-12-10 | Review kode (backup dimatikan, UserService debuggable hanya di debug, kutip string), onboarding 3 layar + Panduan, ikon vektor baru, README + screenshot, APK release v0.1.0 bertanda tangan (V2). Checklist uji akhir lulus dengan APK release, termasuk 1 match penuh, uji force-stop dan restart. |
 
 ## Hasil uji performa (preset vs kesan FPS vs suhu)
 | Preset | Jalur | Kesan FPS | Suhu baterai setelah 1 match | Catatan |
@@ -94,3 +94,13 @@
 - 2026-12-10 (Tahap 5): Boost & Play menerapkan resolusi SEBELUM membuka game (game mulai langsung di
   resolusi rendah, tanpa resize saat berjalan), dengan jeda 15 dtk agar service tidak restore selama game
   dibuka. Boost & Play menyalakan Mode otomatis dan membiarkannya aktif.
+- 2026-12-10 (Tahap 6): `allowBackup=false` dan aturan backup/transfer mengecualikan semua domain: setelan berisi
+  nilai bawaan layar HP ini dan flag "sedang diturunkan", tidak boleh dipulihkan ke HP lain.
+- 2026-12-10 (Tahap 6): UserService Shizuku `debuggable` hanya jika APK debuggable. R8/minify sengaja mati
+  (ShellUserService dibuat Shizuku lewat refleksi).
+- 2026-12-10 (Tahap 6): signing release dari `keystore.properties` di root repo (di-.gitignore bersama `*.jks`,
+  `*.keystore`); keystore di luar repo (`C:/Users/HP/keystores/hbooster-release.jks`, alias hbooster). Tanpa file
+  itu, build release tidak bertanda tangan. Pembaruan aplikasi wajib memakai keystore yang sama.
+- 2026-12-10 (Tahap 6): string di strings.xml yang memuat `"` wajib di-escape (`\"`), kalau tidak Android membuangnya.
+- 2026-12-10 (Tahap 6): APK release dan debug beda tanda tangan: pindah antar keduanya butuh `adb uninstall`
+  (setelan, log, izin Shizuku/Usage Access/DND ikut hilang).

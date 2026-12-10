@@ -87,7 +87,7 @@
     <string name="resolution_title">Resolusi</string>
     <string name="section_path">Jalur</string>
     <string name="path_a">Jalur A: Game Mode API (cmd game)</string>
-    <string name="path_a_disabled">Tidak didukung di HP ini: "Game mode: 2 not supported by com.tencent.igfit".</string>
+    <string name="path_a_disabled">Tidak didukung di HP ini: \"Game mode: 2 not supported by com.tencent.igfit\".</string>
     <string name="path_b">Jalur B: wm size + wm density</string>
     <string name="path_b_desc">Diterapkan saat PUBG Flash di depan, dikembalikan saat keluar.</string>
     <string name="section_preset">Preset skala</string>
@@ -174,4 +174,30 @@
     <string name="bp_need_dnd">Mode fokus aktif tapi izin Akses Jangan Ganggu belum diberikan.</string>
     <string name="bp_started">PUBG Flash dibuka.</string>
     <string name="service_text_dnd_suffix"> · Jangan Ganggu aktif</string>
+
+    <!-- Onboarding -->
+    <string name="open_guide">Panduan</string>
+    <string name="onb_skip">Lewati</string>
+    <string name="onb_next">Lanjut</string>
+    <string name="onb_start">Mulai</string>
+    <string name="onb_about_title">Apa itu H-Booster?</string>
+    <string name="onb_about_intro">Alat persiapan sebelum main PUBG Mobile Flash. Semua perubahan memakai perintah sistem resmi Android dan dikembalikan setelah game ditutup.</string>
+    <string name="onb_about_resolution">Resolusi: menurunkan resolusi dan density layar (wm size / wm density) hanya selama game di depan.</string>
+    <string name="onb_about_focus">Mode fokus: menyalakan Jangan Ganggu selama main, lalu mengembalikan mode semula.</string>
+    <string name="onb_about_forcestop">Aplikasi latar: menghentikan (force-stop) aplikasi yang Anda pilih sebelum main.</string>
+    <string name="onb_about_data">Info perangkat: RAM, suhu baterai, dan status thermal ditampilkan apa adanya.</string>
+    <string name="onb_about_not_title">Yang TIDAK dilakukan</string>
+    <string name="onb_about_not_text">Tidak menjanjikan FPS lebih tinggi, tidak mengubah file game, tidak menyentuh proses game, dan tidak mengirim data ke mana pun. Hasilnya tergantung HP Anda; ukur sendiri.</string>
+    <string name="onb_about_safety">Jika resolusi tertahan: ketuk tile Quick Settings \"Reset Resolusi\", atau jalankan dari laptop: adb shell wm size reset lalu adb shell wm density reset.</string>
+    <string name="onb_shizuku_title">Nyalakan Shizuku</string>
+    <string name="onb_shizuku_intro">H-Booster menjalankan perintah sistem lewat Shizuku, tanpa root.</string>
+    <string name="onb_shizuku_step1">Pasang aplikasi Shizuku (Play Store atau GitHub RikkaApps/Shizuku).</string>
+    <string name="onb_shizuku_step2">Aktifkan Opsi pengembang, lalu Wireless debugging (sambung ke Wi-Fi).</string>
+    <string name="onb_shizuku_step3">Buka Shizuku → Mulai via Wireless debugging → pasangkan dengan kode pairing.</string>
+    <string name="onb_shizuku_step4">Kembali ke sini dan ketuk Minta izin.</string>
+    <string name="onb_shizuku_reboot">Shizuku mati setiap HP restart. Nyalakan lagi setelah reboot.</string>
+    <string name="onb_perm_title">Izin yang dibutuhkan</string>
+    <string name="onb_perm_intro">Semua izin bisa diberikan nanti dari layar Resolusi atau Boost.</string>
+    <string name="onb_perm_dnd_desc">Untuk mode fokus: menyalakan dan mengembalikan Jangan Ganggu saat main.</string>
+    <string name="onb_perm_later">Notifikasi status H-Booster tetap tampil selama mode otomatis aktif, lengkap dengan tombol Reset.</string>
 </resources>

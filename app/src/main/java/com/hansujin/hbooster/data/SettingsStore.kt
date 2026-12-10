@@ -40,6 +40,7 @@ class SettingsStore(context: Context) {
         /** Packages checked in the Boost screen. */
         val BOOST_SELECTED = stringSetPreferencesKey("boost_selected")
         val FOCUS_MODE = booleanPreferencesKey("focus_mode")
+        val ONBOARDING_DONE = booleanPreferencesKey("onboarding_done")
 
         /** Set when H-Booster turned DND on; holds the interruption filter to go back to. */
         val DND_ACTIVE = booleanPreferencesKey("dnd_active")
@@ -136,5 +137,11 @@ class SettingsStore(context: Context) {
 
     suspend fun clearDnd() {
         store.edit { it[Keys.DND_ACTIVE] = false }
+    }
+
+    val onboardingDone: Flow<Boolean> = data.map { it[Keys.ONBOARDING_DONE] ?: false }.distinctUntilChanged()
+
+    suspend fun setOnboardingDone() {
+        store.edit { it[Keys.ONBOARDING_DONE] = true }
     }
 }

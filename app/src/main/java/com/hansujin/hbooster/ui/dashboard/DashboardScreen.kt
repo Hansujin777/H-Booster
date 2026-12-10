@@ -21,6 +21,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -53,6 +54,7 @@ fun DashboardScreen(
     onOpenDebug: () -> Unit,
     onOpenResolution: () -> Unit,
     onOpenBoost: () -> Unit,
+    onOpenGuide: () -> Unit,
     viewModel: DashboardViewModel = viewModel(factory = DashboardViewModel.Factory),
     boostViewModel: BoostViewModel = viewModel(factory = BoostViewModel.Factory),
 ) {
@@ -90,6 +92,7 @@ fun DashboardScreen(
                         },
                     )
                 },
+                actions = { TextButton(onClick = onOpenGuide) { Text(stringResource(R.string.open_guide)) } },
             )
         },
     ) { padding ->
