@@ -2,7 +2,13 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Needed on Android 11+ to read whether PUBG Mobile Flash is installed. -->
+    <queries>
+        <package android:name="com.tencent.igfit" />
+    </queries>
+
     <application
+        android:name=".HBoosterApp"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"

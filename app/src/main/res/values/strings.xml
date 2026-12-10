@@ -1,3 +1,43 @@
 <resources>
     <string name="app_name">H-Booster</string>
+
+    <string name="loading">Memuat…</string>
+    <string name="not_available">Tidak tersedia</string>
+
+    <!-- Display card -->
+    <string name="card_display">Layar</string>
+    <string name="display_default_resolution">Resolusi bawaan</string>
+    <string name="display_default_density">Density bawaan</string>
+    <string name="display_current_resolution">Resolusi aktif</string>
+    <string name="display_current_density">Density aktif</string>
+    <string name="display_override_warning">Resolusi/density sedang di-override (wm size / wm density).</string>
+    <string name="resolution_value">%1$d × %2$d</string>
+    <string name="density_value">%1$d dpi</string>
+
+    <!-- RAM card -->
+    <string name="card_ram">RAM</string>
+    <string name="ram_total">Total</string>
+    <string name="ram_used">Terpakai</string>
+    <string name="ram_available">Tersedia</string>
+    <string name="ram_low_memory">Sistem melaporkan memori rendah.</string>
+    <string name="ram_note">Diperbarui tiap 2 detik. \"Tersedia\" sudah termasuk cache yang bisa dibebaskan sistem.</string>
+
+    <!-- Battery / thermal card -->
+    <string name="card_thermal">Suhu</string>
+    <string name="battery_temperature">Suhu baterai</string>
+    <string name="thermal_status">Status thermal</string>
+    <string name="temperature_value">%1$s °C</string>
+    <string name="thermal_raw">Nilai sistem: %1$s</string>
+    <string name="thermal_normal">Normal</string>
+    <string name="thermal_warm">Hangat</string>
+    <string name="thermal_hot">Panas</string>
+    <string name="thermal_critical">Kritis</string>
+
+    <!-- Game card -->
+    <string name="card_game">PUBG Mobile Flash</string>
+    <string name="game_status">Status</string>
+    <string name="game_installed">Terpasang</string>
+    <string name="game_not_installed">Tidak terpasang</string>
+    <string name="game_version">Versi</string>
+    <string name="game_version_value">%1$s (%2$d)</string>
 </resources>

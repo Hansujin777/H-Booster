@@ -26,6 +26,9 @@ Dokumen penting (baca di awal setiap sesi):
 - Jalankan:    adb shell am start -n com.hansujin.hbooster/.MainActivity
 - Log:         adb logcat -d -s HBooster:V AndroidRuntime:E
 - Bersihkan log sebelum uji: adb logcat -c
+- Aktifkan log aplikasi (HP memakai log.tag=E, hilang setelah reboot; sudah disetujui, boleh dijalankan
+  tanpa bertanya): adb shell setprop log.tag.HBooster V
+- Pengguna menjalankan perintah uji manual di PowerShell: pakai findstr, bukan grep.
 - Tag log aplikasi selalu "HBooster"
 
 ## Aturan keras

@@ -1,7 +1,7 @@
 # Progres H-Booster
 
 ## Status
-- Tahap saat ini: 1 (Dashboard info perangkat). Tahap 0 lulus 2026-12-10.
+- Tahap saat ini: 2 (Integrasi Shizuku). Tahap 1 lulus 2026-12-10.
 - Jalur resolusi: **B** (`wm size` + `wm density`). Jalur A ditolak sistem untuk com.tencent.igfit.
 
 ## Hasil uji manual di HP (isi di Tahap 0)
@@ -24,7 +24,7 @@
 | Tahap | Status | Tanggal | Catatan |
 | --- | --- | --- | --- |
 | 0 Cek lingkungan | lulus | 2026-12-10 | Build OK, app template terbuka di HP. Jalur B dipilih (cmd game ditolak). |
-| 1 Dashboard info perangkat | belum | | |
+| 1 Dashboard info perangkat | lulus | 2026-12-10 | 4 kartu (Layar, RAM, Suhu, PUBG Flash) cocok dengan wm/meminfo/dumpsys; RAM berubah saat app lain dibuka. |
 | 2 Integrasi Shizuku | belum | | |
 | 3 Resolusi Jalur A | dilewati | 2026-12-10 | Jalur A tidak didukung: "Game mode: 2 not supported by com.tencent.igfit". |
 | 4 Jalur B + pengaman | belum | | |
@@ -47,3 +47,12 @@
   karena keduanya akan saling menimpa dan auto-restore bisa mengembalikan nilai yang salah.
 - 2026-12-10: core-ktx diturunkan 1.19.0 -> 1.17.0 karena 1.19.0 butuh compileSdk 37
   (SDK terpasang: 34, 36, 36.1).
+- 2026-12-10 (Tahap 1): resolusi bawaan dibaca dari `Display.mode.physicalWidth/Height`, density bawaan
+  dari `DisplayMetrics.DENSITY_DEVICE_STABLE`; keduanya tidak terpengaruh override `wm`. Nilai aktif
+  dari `Display.getRealMetrics` (ikut override). Perubahan display dipantau lewat DisplayListener.
+- 2026-12-10 (Tahap 1): Funtouch melaporkan thermal status NONE (Normal) saat suhu baterai 36,6 °C.
+  Perlu dilihat lagi apakah status berubah saat main lama.
+- 2026-12-10 (Tahap 1): `<queries>` untuk com.tencent.igfit wajib ada di manifest agar PackageManager
+  bisa melihat PUBG Flash (Android 11+).
+- 2026-12-10: HP memakai `log.tag=E` sehingga Log.d/i dibuang. Solusi: `adb shell setprop log.tag.HBooster V`
+  (disetujui pengguna; hilang saat HP restart, jalankan ulang setelah reboot).
