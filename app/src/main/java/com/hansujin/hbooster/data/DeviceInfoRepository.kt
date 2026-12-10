@@ -44,15 +44,16 @@ class DeviceInfoRepository(context: Context) {
             override fun onDisplayAdded(displayId: Int) = Unit
             override fun onDisplayRemoved(displayId: Int) = Unit
             override fun onDisplayChanged(displayId: Int) {
-                if (displayId == Display.DEFAULT_DISPLAY) readDisplayInfo()?.let { trySend(it) }
+                if (displayId == Display.DEFAULT_DISPLAY) currentDisplayInfo()?.let { trySend(it) }
             }
         }
-        readDisplayInfo()?.let { trySend(it) }
+        currentDisplayInfo()?.let { trySend(it) }
         displayManager.registerDisplayListener(listener, null)
         awaitClose { displayManager.unregisterDisplayListener(listener) }
     }.distinctUntilChanged()
 
-    private fun readDisplayInfo(): DisplayInfo? {
+    /** One-off read of the current display values. */
+    fun currentDisplayInfo(): DisplayInfo? {
         val display = displayManager.getDisplay(Display.DEFAULT_DISPLAY) ?: return null
         val mode = display.mode
         val physShort = minOf(mode.physicalWidth, mode.physicalHeight)

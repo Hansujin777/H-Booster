@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LinearProgressIndicator
@@ -45,10 +46,12 @@ private val ID_LOCALE: Locale = Locale.forLanguageTag("id-ID")
 @Composable
 fun DashboardScreen(
     onOpenDebug: () -> Unit,
+    onOpenResolution: () -> Unit,
     viewModel: DashboardViewModel = viewModel(factory = DashboardViewModel.Factory),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val shizukuStatus by viewModel.shizukuStatus.collectAsStateWithLifecycle()
+    val resolution by viewModel.resolutionSummary.collectAsStateWithLifecycle()
 
     Scaffold(
         topBar = {
@@ -87,6 +90,7 @@ fun DashboardScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             ShizukuCard(shizukuStatus, viewModel::requestShizukuPermission)
+            ResolutionSummaryCard(resolution, onOpenResolution)
             DisplayCard(state.display)
             RamCard(state.ram)
             ThermalCard(state.battery, state.thermal)
@@ -204,4 +208,24 @@ private fun formatBytes(bytes: Long): String {
     } else {
         String.format(ID_LOCALE, "%.0f MB", bytes / (1024.0 * 1024.0))
     }
+}
+
+@Composable
+private fun ResolutionSummaryCard(summary: ResolutionSummary, onOpen: () -> Unit) = InfoCard(R.string.card_resolution) {
+    InfoRow(R.string.resolution_preset, stringResource(R.string.percent_value, summary.presetPercent))
+    InfoRow(
+        R.string.resolution_auto_mode,
+        stringResource(if (summary.autoMode) R.string.on else R.string.off),
+    )
+    val lowered = summary.lowered
+    InfoRow(
+        R.string.resolution_state,
+        if (lowered == null) {
+            stringResource(R.string.state_normal)
+        } else {
+            stringResource(R.string.state_lowered, lowered.width, lowered.height, lowered.densityDpi)
+        },
+        if (lowered == null) Color(0xFF81C784) else Color(0xFFFFD54F),
+    )
+    Button(onClick = onOpen) { Text(stringResource(R.string.open_resolution)) }
 }

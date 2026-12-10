@@ -7,11 +7,13 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.hansujin.hbooster.HBoosterApp
 import com.hansujin.hbooster.data.DeviceInfoRepository
+import com.hansujin.hbooster.data.SettingsStore
 import com.hansujin.hbooster.domain.BatteryInfo
 import com.hansujin.hbooster.domain.DisplayInfo
 import com.hansujin.hbooster.domain.GameAppInfo
 import com.hansujin.hbooster.domain.RamInfo
 import com.hansujin.hbooster.domain.ShizukuStatus
+import com.hansujin.hbooster.domain.TargetResolution
 import com.hansujin.hbooster.domain.ThermalInfo
 import com.hansujin.hbooster.shell.ShizukuManager
 import kotlinx.coroutines.flow.Flow
@@ -30,12 +32,26 @@ data class DashboardUiState(
     val game: GameAppInfo? = null,
 )
 
+data class ResolutionSummary(
+    val presetPercent: Int = 100,
+    val autoMode: Boolean = false,
+    val lowered: TargetResolution? = null,
+)
+
 class DashboardViewModel(
     repo: DeviceInfoRepository,
     private val shizuku: ShizukuManager,
+    settings: SettingsStore,
 ) : ViewModel() {
 
     val shizukuStatus: StateFlow<ShizukuStatus> = shizuku.status
+
+    val resolutionSummary: StateFlow<ResolutionSummary> = combine(
+        settings.presetPercent,
+        settings.autoMode,
+        settings.lowered,
+    ) { percent, auto, lowered -> ResolutionSummary(percent, auto, lowered) }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(1_000), ResolutionSummary())
 
     fun requestShizukuPermission() = shizuku.requestPermission()
 
@@ -58,7 +74,7 @@ class DashboardViewModel(
         val Factory: ViewModelProvider.Factory = viewModelFactory {
             initializer {
                 val app = this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as HBoosterApp
-                DashboardViewModel(app.container.deviceInfoRepository, app.container.shizukuManager)
+                DashboardViewModel(app.container.deviceInfoRepository, app.container.shizukuManager, app.container.settings)
             }
         }
     }

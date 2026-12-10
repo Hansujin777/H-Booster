@@ -10,7 +10,13 @@ import com.hansujin.hbooster.HBoosterApp
 import com.hansujin.hbooster.domain.ShizukuStatus
 import com.hansujin.hbooster.shell.ShellResult
 import com.hansujin.hbooster.shell.ShizukuManager
+import com.hansujin.hbooster.util.EventLog
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -34,9 +40,20 @@ data class DebugUiState(
     val lastDurationMs: Long = 0,
 )
 
-class DebugViewModel(private val shizuku: ShizukuManager) : ViewModel() {
+class DebugViewModel(
+    private val shizuku: ShizukuManager,
+    private val eventLog: EventLog,
+) : ViewModel() {
 
     val shizukuStatus: StateFlow<ShizukuStatus> = shizuku.status
+
+    /** Newest first. */
+    val eventLines: StateFlow<List<String>> = eventLog.version
+        .map { eventLog.lines().asReversed() }
+        .flowOn(Dispatchers.IO)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(1_000), emptyList())
+
+    fun clearLog() = eventLog.clear()
 
     private val _state = MutableStateFlow(DebugUiState())
     val state: StateFlow<DebugUiState> = _state.asStateFlow()
@@ -57,7 +74,7 @@ class DebugViewModel(private val shizuku: ShizukuManager) : ViewModel() {
         val Factory: ViewModelProvider.Factory = viewModelFactory {
             initializer {
                 val app = this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as HBoosterApp
-                DebugViewModel(app.container.shizukuManager)
+                DebugViewModel(app.container.shizukuManager, app.container.eventLog)
             }
         }
     }

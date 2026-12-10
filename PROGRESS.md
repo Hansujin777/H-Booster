@@ -1,7 +1,7 @@
 # Progres H-Booster
 
 ## Status
-- Tahap saat ini: 4 (Jalur B + pengaman). Tahap 2 lulus 2026-12-10; Tahap 3 dilewati (Jalur A tidak didukung).
+- Tahap saat ini: 5 (aplikasi latar, mode fokus, Boost & Play). Tahap 4 lulus 2026-12-10; Tahap 3 dilewati (Jalur A tidak didukung).
 - Jalur resolusi: **B** (`wm size` + `wm density`). Jalur A ditolak sistem untuk com.tencent.igfit.
 
 ## Hasil uji manual di HP (isi di Tahap 0)
@@ -27,7 +27,7 @@
 | 1 Dashboard info perangkat | lulus | 2026-12-10 | 4 kartu (Layar, RAM, Suhu, PUBG Flash) cocok dengan wm/meminfo/dumpsys; RAM berubah saat app lain dibuka. |
 | 2 Integrasi Shizuku | lulus | 2026-12-10 | Kartu status 4 keadaan, minta izin, layar debug (judul 5x) cocok dengan `wm size`/`wm density` laptop; tidak crash saat Shizuku dimatikan/dinyalakan ulang. |
 | 3 Resolusi Jalur A | dilewati | 2026-12-10 | Jalur A tidak didukung: "Game mode: 2 not supported by com.tencent.igfit". |
-| 4 Jalur B + pengaman | belum | | |
+| 4 Jalur B + pengaman | lulus | 2026-12-10 | Preset 65% (468x1040/195) turun saat PUBG Flash di depan, kembali ~2 dtk setelah keluar. Reset di app, Tile (juga saat app di-force-stop), tombol Reset notifikasi, uji force-stop (watchdog) dan uji restart semuanya lulus. |
 | 5 Aplikasi latar, mode fokus, Boost & Play | belum | | |
 | 6 Rapikan dan rilis | belum | | |
 
@@ -67,3 +67,17 @@
 - 2026-12-10 (Tahap 2): aShell juga memakai Shizuku yang sama; mematikan Shizuku memutus keduanya.
 - 2026-12-10 (Tahap 2): log peristiwa Shizuku mati/nyala tidak tercatat di logcat walau uji lulus secara
   visual (buffer crash kosong). Cek ulang keandalan log di Tahap 4.
+- 2026-12-10 (Tahap 4): log kejadian kini juga ditulis ke file `filesDir/events.log` (300 baris terakhir),
+  ditampilkan di layar Debug. Tidak bergantung pada `log.tag` logcat.
+- 2026-12-10 (Tahap 4): UserService kini `daemon(true)` + watchdog: `armRestore(clientToken, cmd)` memasang
+  `linkToDeath` pada binder milik proses app. Jika app di-force-stop/crash/reinstall saat resolusi turun,
+  proses shell menjalankan `wm size reset; wm density reset`. Restore selalu memakai `reset`, bukan angka.
+- 2026-12-10 (Tahap 4): lapisan pengaman restore: watchdog shell, `onDestroy` service, receiver
+  ACTION_SHUTDOWN (blocking), UncaughtExceptionHandler (blocking), receiver BOOT_COMPLETED (notifikasi +
+  coba restore), restore saat Shizuku siap (`recoverIfNeeded`), Quick Settings Tile, tombol Reset di
+  notifikasi dan di app. Reset/Tile/notifikasi mematikan mode otomatis.
+- 2026-12-10 (Tahap 4): deteksi foreground lewat `UsageStatsManager.queryEvents` (poll 1 dtk, ACTIVITY_RESUMED
+  terakhir). Restore setelah app lain di depan 2 dtk; gagal -> coba lagi tiap 10 dtk.
+  Foreground service tipe `specialUse`. Butuh izin Usage Access dan notifikasi.
+- 2026-12-10 (Tahap 4): crash handler belum diuji langsung (tidak ada cara memicu crash tanpa kode khusus);
+  jalur yang sama dengan uji force-stop (watchdog) tetap menjadi pengaman.

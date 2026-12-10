@@ -35,6 +35,7 @@ fun DebugScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val status by viewModel.shizukuStatus.collectAsStateWithLifecycle()
+    val eventLines by viewModel.eventLines.collectAsStateWithLifecycle()
     val ready = status is ShizukuStatus.Ready
 
     Scaffold(
@@ -85,6 +86,23 @@ fun DebugScreen(
                             OutputBlock(stringResource(R.string.debug_stderr), result.stderr)
                         }
                     }
+                }
+            }
+
+            Text(
+                stringResource(R.string.debug_event_log),
+                style = MaterialTheme.typography.titleSmall,
+                modifier = Modifier.padding(top = 8.dp),
+            )
+            TextButton(onClick = viewModel::clearLog) { Text(stringResource(R.string.debug_clear_log)) }
+            Card(Modifier.fillMaxWidth()) {
+                SelectionContainer {
+                    Text(
+                        eventLines.joinToString("\n").ifEmpty { stringResource(R.string.debug_empty) },
+                        fontFamily = FontFamily.Monospace,
+                        style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier.padding(12.dp),
+                    )
                 }
             }
         }

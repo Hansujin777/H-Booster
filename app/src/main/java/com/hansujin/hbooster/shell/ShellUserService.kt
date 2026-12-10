@@ -1,6 +1,8 @@
 package com.hansujin.hbooster.shell
 
 import android.content.Context
+import android.os.IBinder
+import android.os.RemoteException
 import android.util.Log
 import java.io.ByteArrayOutputStream
 import java.io.InputStream
@@ -14,20 +16,83 @@ private const val MAX_OUTPUT_BYTES = 256 * 1024
 
 /**
  * Runs inside a process started by Shizuku with the Shizuku user's identity (shell, uid 2000).
- * Shizuku instantiates it by reflection; it must keep a public no-arg or Context constructor.
+ * Started as a daemon, so it outlives the app process; this is what lets the watchdog restore
+ * the display after the app is force-stopped. Shizuku instantiates it by reflection; it must
+ * keep a public no-arg or Context constructor.
  */
 class ShellUserService() : IShellService.Stub() {
 
     @Suppress("unused")
     constructor(context: Context) : this()
 
+    private val lock = Any()
+    private var armedToken: IBinder? = null
+    private var armedCmd: String? = null
+    private val deathRecipient = IBinder.DeathRecipient { onClientDied() }
+
     init {
         Log.i(TAG, "ShellUserService started, pid=${android.os.Process.myPid()} uid=${android.os.Process.myUid()}")
     }
 
     override fun destroy() {
+        // Shizuku is replacing or removing this service. Never leave the display lowered.
+        val pending = synchronized(lock) { takeArmedLocked() }
+        if (pending != null) {
+            Log.w(TAG, "Watchdog: destroy while armed, running restore")
+            exec(pending)
+        }
         Log.i(TAG, "ShellUserService destroy")
         exitProcess(0)
+    }
+
+    override fun armRestore(clientToken: IBinder, restoreCmd: String) {
+        synchronized(lock) {
+            takeArmedLocked()
+            try {
+                clientToken.linkToDeath(deathRecipient, 0)
+            } catch (e: RemoteException) {
+                // Client is already dead: restore right away.
+                Log.w(TAG, "Watchdog: client already dead while arming, running restore")
+                exec(restoreCmd)
+                return
+            }
+            armedToken = clientToken
+            armedCmd = restoreCmd
+        }
+        Log.i(TAG, "Watchdog armed")
+    }
+
+    override fun disarmRestore() {
+        val wasArmed = synchronized(lock) { takeArmedLocked() != null }
+        if (wasArmed) Log.i(TAG, "Watchdog disarmed")
+    }
+
+    override fun isArmed(): Boolean = synchronized(lock) { armedToken != null }
+
+    /** Unlinks and clears the current arm; returns its restore command, if any. */
+    private fun takeArmedLocked(): String? {
+        val cmd = armedCmd
+        armedToken?.let {
+            try {
+                it.unlinkToDeath(deathRecipient, 0)
+            } catch (_: Exception) {
+            }
+        }
+        armedToken = null
+        armedCmd = null
+        return cmd
+    }
+
+    private fun onClientDied() {
+        val cmd = synchronized(lock) {
+            val c = armedCmd
+            armedToken = null
+            armedCmd = null
+            c
+        } ?: return
+        Log.w(TAG, "Watchdog: app process died while display lowered, running restore")
+        val r = exec(cmd)
+        Log.i(TAG, "Watchdog restore exit=${r.exitCode} err=${r.stderr.trim()}")
     }
 
     override fun exec(cmd: String): ShellResult {

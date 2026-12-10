@@ -8,4 +8,15 @@ interface IShellService {
 
     /** Runs `sh -c cmd` as the Shizuku user (shell) and returns its output. */
     ShellResult exec(String cmd) = 1;
+
+    /**
+     * Watchdog: if the process owning [clientToken] dies (force-stop, crash, reinstall),
+     * run [restoreCmd] from this process. Replaces any previous arm.
+     */
+    void armRestore(IBinder clientToken, String restoreCmd) = 2;
+
+    /** Cancels the watchdog without running the restore command. */
+    void disarmRestore() = 3;
+
+    boolean isArmed() = 4;
 }

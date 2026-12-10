@@ -70,4 +70,73 @@
     <string name="debug_stdout">stdout</string>
     <string name="debug_stderr">stderr</string>
     <string name="debug_empty">(kosong)</string>
+
+    <!-- Resolution: dashboard summary -->
+    <string name="card_resolution">Resolusi game</string>
+    <string name="resolution_preset">Preset</string>
+    <string name="resolution_auto_mode">Mode otomatis</string>
+    <string name="resolution_state">Saat ini</string>
+    <string name="on">Aktif</string>
+    <string name="off">Mati</string>
+    <string name="state_normal">Normal</string>
+    <string name="state_lowered">Diturunkan ke %1$d × %2$d · %3$d dpi</string>
+    <string name="open_resolution">Atur resolusi</string>
+    <string name="percent_value">%1$d%%</string>
+
+    <!-- Resolution screen -->
+    <string name="resolution_title">Resolusi</string>
+    <string name="section_path">Jalur</string>
+    <string name="path_a">Jalur A: Game Mode API (cmd game)</string>
+    <string name="path_a_disabled">Tidak didukung di HP ini: "Game mode: 2 not supported by com.tencent.igfit".</string>
+    <string name="path_b">Jalur B: wm size + wm density</string>
+    <string name="path_b_desc">Diterapkan saat PUBG Flash di depan, dikembalikan saat keluar.</string>
+    <string name="section_preset">Preset skala</string>
+    <string name="preset_default">100% · bawaan (tidak diubah)</string>
+    <string name="preset_row">%1$d%% → %2$d × %3$d · %4$d dpi</string>
+    <string name="defaults_saved">Bawaan tersimpan: %1$d × %2$d · %3$d dpi</string>
+    <string name="section_permissions">Izin</string>
+    <string name="perm_usage">Akses penggunaan (Usage Access)</string>
+    <string name="perm_usage_desc">Dipakai hanya untuk mengetahui apakah PUBG Flash sedang di depan layar. Tidak ada data yang dikirim ke mana pun.</string>
+    <string name="perm_notifications">Notifikasi</string>
+    <string name="perm_notifications_desc">Untuk notifikasi status dan peringatan jika resolusi belum dikembalikan.</string>
+    <string name="perm_shizuku">Shizuku</string>
+    <string name="granted">Diizinkan</string>
+    <string name="not_granted">Belum diizinkan</string>
+    <string name="open_settings">Buka Pengaturan</string>
+    <string name="allow">Izinkan</string>
+    <string name="section_auto">Mode otomatis</string>
+    <string name="auto_desc">Saat PUBG Flash di depan, resolusi diturunkan ke preset. Dikembalikan 2 detik setelah aplikasi lain di depan, saat service berhenti, saat aplikasi crash/di-force-stop, dan sebelum HP dimatikan.</string>
+    <string name="auto_needs">Butuh Usage Access dan Shizuku siap.</string>
+    <string name="auto_preset_100">Preset 100% tidak mengubah apa pun. Pilih preset lain.</string>
+    <string name="service_state">Service pemantau</string>
+    <string name="running">Berjalan</string>
+    <string name="stopped">Berhenti</string>
+    <string name="game_front">PUBG Flash di depan</string>
+    <string name="yes">Ya</string>
+    <string name="no">Tidak</string>
+    <string name="reset_now">Reset sekarang</string>
+    <string name="reset_desc">Mengembalikan resolusi dan density bawaan (wm size reset, wm density reset) dan mematikan mode otomatis.</string>
+    <string name="reset_done">Resolusi dan density dikembalikan ke bawaan.</string>
+    <string name="reset_failed_shizuku">Gagal reset: Shizuku belum berjalan. Nyalakan Shizuku, atau jalankan: adb shell wm size reset; adb shell wm density reset</string>
+    <string name="working">Memproses…</string>
+
+    <!-- Service, tile, notifications -->
+    <string name="channel_status">Status resolusi</string>
+    <string name="channel_alert">Peringatan resolusi</string>
+    <string name="service_notification_title">H-Booster memantau PUBG Flash</string>
+    <string name="service_text_watching">Memantau…</string>
+    <string name="service_text_watching_preset">Menunggu game · preset %1$d%%</string>
+    <string name="service_text_lowered">Resolusi diturunkan: %1$d × %2$d · %3$d dpi</string>
+    <string name="action_reset">Reset</string>
+    <string name="tile_label">Reset Resolusi</string>
+    <string name="tile_subtitle_normal">Normal</string>
+    <string name="tile_subtitle_lowered">%1$d × %2$d</string>
+    <string name="alert_boot_title">Resolusi masih diturunkan</string>
+    <string name="alert_boot_text">HP menyala dengan resolusi yang diturunkan H-Booster. Nyalakan Shizuku: resolusi dikembalikan otomatis. Atau jalankan dari laptop: adb shell wm size reset; adb shell wm density reset</string>
+    <string name="alert_shizuku_lost_title">Shizuku berhenti</string>
+    <string name="alert_shizuku_lost_text">Resolusi sedang diturunkan dan H-Booster tidak bisa mengembalikannya tanpa Shizuku. Nyalakan Shizuku lagi, atau jalankan: adb shell wm size reset; adb shell wm density reset</string>
+
+    <!-- Debug: event log -->
+    <string name="debug_event_log">Log kejadian (terbaru di atas)</string>
+    <string name="debug_clear_log">Hapus log</string>
 </resources>
