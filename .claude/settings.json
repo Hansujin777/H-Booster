@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./gradlew.bat:*)",
+      "Bash(adb devices)",
+      "Bash(adb install:*)",
+      "Bash(adb logcat:*)",
+      "Bash(adb shell am start:*)",
+      "Bash(adb shell getprop:*)",
+      "Bash(adb shell pm list packages:*)",
+      "Bash(git status)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)"
+    ],
+    "ask": [
+      "Bash(adb shell wm:*)",
+      "Bash(adb shell cmd game:*)",
+      "Bash(adb shell am force-stop:*)",
+      "Bash(git push:*)"
+    ],
+    "deny": [
+      "Bash(adb shell rm:*)",
+      "Bash(adb push:*)",
+      "Bash(adb pull:*)"
+    ]
+  }
+}
