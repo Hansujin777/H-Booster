@@ -52,6 +52,14 @@ Dokumen penting (baca di awal setiap sesi):
 - Density diskalakan proporsional dengan resolusi, dibulatkan ke integer. Resolusi dibulatkan ke angka genap.
 - Preset skala: 100%, 85%, 75%, 65%, 50% dari resolusi bawaan. Simpan nilai bawaan saat pertama dibuka.
 
+## Boost dan mode fokus
+- Force-stop hanya lewat `am force-stop <pkg>` via Shizuku, nama paket divalidasi regex. Jangan pernah
+  menghentikan aplikasi sistem, Shizuku, launcher, keyboard, PUBG Flash, atau H-Booster.
+- Visibilitas paket lewat `<queries>` (LAUNCHER/HOME/InputMethod), bukan `QUERY_ALL_PACKAGES`.
+- Mode fokus: Jangan Ganggu level Prioritas lewat NotificationManager. Simpan filter semula sebelum
+  mengubah; jangan menimpa perubahan DND yang dibuat pengguna sendiri.
+- Boost & Play menerapkan resolusi sebelum membuka game (jeda 15 dtk) dan membiarkan Mode otomatis aktif.
+
 ## Cara kerja
 - Satu tahap per sesi. Mulai dengan rencana singkat, tunggu persetujuan saya.
 - Setelah tiap perubahan: build, perbaiki error sampai build berhasil, pasang ke HP.
