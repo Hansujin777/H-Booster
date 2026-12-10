@@ -40,10 +40,14 @@ Dokumen penting (baca di awal setiap sesi):
 - Jangan mengerjakan tahap berikutnya sebelum tahap sekarang saya nyatakan lulus uji.
 
 ## Resolusi
-- Jalur A (utama): Game Mode API via `cmd game` (downscale per-package, butuh restart game).
-- Jalur B (cadangan): `wm size` + `wm density` saat game di foreground, dikembalikan saat keluar.
+- Jalur yang dipakai: **Jalur B** (`wm size` + `wm density` saat game di foreground,
+  dikembalikan saat keluar). Diputuskan di Tahap 0, lihat PROGRESS.md.
+- Jalur A (Game Mode API via `cmd game`) TIDAK berfungsi untuk com.tencent.igfit di HP uji:
+  "Game mode: 2 not supported". Tahap 3 dilewati. Jangan memakai `device_config` untuk memaksanya.
+- Bawaan HP uji: 720x1600, density 300. Nilai bawaan selalu dibaca dari baris "Physical"
+  output `wm size` / `wm density`, bukan "Override".
+- Density diskalakan proporsional dengan resolusi, dibulatkan ke integer. Resolusi dibulatkan ke angka genap.
 - Preset skala: 100%, 85%, 75%, 65%, 50% dari resolusi bawaan. Simpan nilai bawaan saat pertama dibuka.
-- Jalur yang dipakai ditentukan di Tahap 0 dan dicatat di PROGRESS.md.
 
 ## Cara kerja
 - Satu tahap per sesi. Mulai dengan rencana singkat, tunggu persetujuan saya.

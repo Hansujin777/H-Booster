@@ -1,24 +1,32 @@
 # Progres H-Booster
 
 ## Status
-- Tahap saat ini: 0 (Cek lingkungan)
-- Jalur resolusi: belum ditentukan (A = cmd game, B = wm size)
+- Tahap saat ini: 1 (Dashboard info perangkat). Tahap 0 lulus 2026-12-10.
+- Jalur resolusi: **B** (`wm size` + `wm density`). Jalur A ditolak sistem untuk com.tencent.igfit.
 
 ## Hasil uji manual di HP (isi di Tahap 0)
-- Versi Android:
-- wm size (bawaan):
-- wm density (bawaan):
-- Package PUBG Flash terdeteksi:
-- Output `cmd game help` (ringkas):
-- Hasil uji downscale manual:
+- Versi Android: 13 (SDK 33), Funtouch OS 13, Vivo Y21s
+- wm size (bawaan): Physical 720x1600
+- wm density (bawaan): Physical 300
+- Package PUBG Flash terdeteksi: ya, com.tencent.igfit versi 4.7.0 (versionCode 21745, targetSdk 36);
+  tidak ada flag IS_GAME di `dumpsys package`
+- Output `cmd game help` (ringkas): sintaks Android 13 standar:
+  `mode [--user] <1|2|3|standard|performance|battery> <PKG>`,
+  `set --mode <2|3|performance|battery> [--downscale 0.3..0.9|disable] [--fps 30|45|60|90|120|disable] <PKG>`,
+  `reset [--mode ..] [--user ..] <PKG>`; `downscale` sudah deprecated
+- Hasil uji downscale manual: GAGAL.
+  `cmd game mode performance com.tencent.igfit` -> "Game mode: performance not supported by com.tencent.igfit";
+  `cmd game set --mode 2 --downscale 0.5 com.tencent.igfit` -> "Game mode: 2 not supported by com.tencent.igfit";
+  `dumpsys game` -> "No intervention found for package com.tencent.igfit".
+  `cmd game reset` berjalan tanpa error.
 
 ## Log tahap
 | Tahap | Status | Tanggal | Catatan |
 | --- | --- | --- | --- |
-| 0 Cek lingkungan | belum | | |
+| 0 Cek lingkungan | lulus | 2026-12-10 | Build OK, app template terbuka di HP. Jalur B dipilih (cmd game ditolak). |
 | 1 Dashboard info perangkat | belum | | |
 | 2 Integrasi Shizuku | belum | | |
-| 3 Resolusi Jalur A | belum | | |
+| 3 Resolusi Jalur A | dilewati | 2026-12-10 | Jalur A tidak didukung: "Game mode: 2 not supported by com.tencent.igfit". |
 | 4 Jalur B + pengaman | belum | | |
 | 5 Aplikasi latar, mode fokus, Boost & Play | belum | | |
 | 6 Rapikan dan rilis | belum | | |
@@ -28,4 +36,14 @@
 | --- | --- | --- | --- | --- |
 
 ## Keputusan dan temuan
--
+- 2026-12-10: Jalur B dipilih. PUBG Flash tidak mendeklarasikan dukungan Game Mode, jadi `cmd game set`
+  ditolak. Tahap 3 (Jalur A) dilewati.
+- 2026-12-10: Opsi `device_config put game_overlay ...` untuk memaksa Jalur A sengaja TIDAK dipakai:
+  tidak termasuk perintah yang diizinkan di CLAUDE.md, dan nilainya bisa ditimpa sinkronisasi server.
+- 2026-12-10: Saat Tahap 0 ditemukan override aktif 600x1334 / density 250, dibuat sendiri oleh
+  pengguna lewat aplikasi aShell. Sudah di-reset (`wm size reset`, `wm density reset`).
+  Konsekuensi: nilai bawaan HARUS diambil dari baris "Physical" (bukan "Override"), dan jangan
+  memakai aShell atau aplikasi lain untuk mengubah `wm size`/`wm density` selama H-Booster dipakai,
+  karena keduanya akan saling menimpa dan auto-restore bisa mengembalikan nilai yang salah.
+- 2026-12-10: core-ktx diturunkan 1.19.0 -> 1.17.0 karena 1.19.0 butuh compileSdk 37
+  (SDK terpasang: 34, 36, 36.1).
