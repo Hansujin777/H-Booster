@@ -40,4 +40,34 @@
     <string name="game_not_installed">Tidak terpasang</string>
     <string name="game_version">Versi</string>
     <string name="game_version_value">%1$s (%2$d)</string>
+
+    <!-- Shizuku card -->
+    <string name="card_shizuku">Shizuku</string>
+    <string name="shizuku_status">Status</string>
+    <string name="shizuku_not_installed">Belum terpasang</string>
+    <string name="shizuku_not_running">Belum berjalan</string>
+    <string name="shizuku_no_permission">Belum diberi izin</string>
+    <string name="shizuku_ready">Siap</string>
+    <string name="shizuku_not_installed_hint">Pasang aplikasi Shizuku, lalu nyalakan lewat Wireless debugging.</string>
+    <string name="shizuku_not_running_hint">Buka Shizuku lalu tekan Start (via Wireless debugging). Shizuku mati setiap HP restart.</string>
+    <string name="shizuku_no_permission_hint">H-Booster butuh izin Shizuku untuk menjalankan perintah sistem.</string>
+    <string name="shizuku_denied_hint">Izin pernah ditolak permanen. Buka Shizuku → Aplikasi terotorisasi, lalu izinkan H-Booster.</string>
+    <string name="shizuku_ready_detail">Berjalan sebagai %1$s (uid %2$d), server v%3$d</string>
+    <string name="shizuku_uid_shell">shell</string>
+    <string name="shizuku_uid_root">root</string>
+    <string name="shizuku_uid_other">pengguna lain</string>
+    <string name="shizuku_request_permission">Minta izin</string>
+    <string name="shizuku_open_app">Buka Shizuku</string>
+    <string name="shizuku_guide">Cara menyalakan Shizuku</string>
+
+    <!-- Debug screen -->
+    <string name="debug_title">Debug</string>
+    <string name="debug_back">Kembali</string>
+    <string name="debug_intro">Hanya perintah baca-saja. Hasil dijalankan lewat Shizuku UserService.</string>
+    <string name="debug_shizuku_not_ready">Shizuku belum siap. Lihat kartu Shizuku di layar utama.</string>
+    <string name="debug_running">Menjalankan…</string>
+    <string name="debug_exit_code">Exit code: %1$d · %2$d ms</string>
+    <string name="debug_stdout">stdout</string>
+    <string name="debug_stderr">stderr</string>
+    <string name="debug_empty">(kosong)</string>
 </resources>

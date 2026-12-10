@@ -1,7 +1,7 @@
 # Progres H-Booster
 
 ## Status
-- Tahap saat ini: 2 (Integrasi Shizuku). Tahap 1 lulus 2026-12-10.
+- Tahap saat ini: 4 (Jalur B + pengaman). Tahap 2 lulus 2026-12-10; Tahap 3 dilewati (Jalur A tidak didukung).
 - Jalur resolusi: **B** (`wm size` + `wm density`). Jalur A ditolak sistem untuk com.tencent.igfit.
 
 ## Hasil uji manual di HP (isi di Tahap 0)
@@ -25,7 +25,7 @@
 | --- | --- | --- | --- |
 | 0 Cek lingkungan | lulus | 2026-12-10 | Build OK, app template terbuka di HP. Jalur B dipilih (cmd game ditolak). |
 | 1 Dashboard info perangkat | lulus | 2026-12-10 | 4 kartu (Layar, RAM, Suhu, PUBG Flash) cocok dengan wm/meminfo/dumpsys; RAM berubah saat app lain dibuka. |
-| 2 Integrasi Shizuku | belum | | |
+| 2 Integrasi Shizuku | lulus | 2026-12-10 | Kartu status 4 keadaan, minta izin, layar debug (judul 5x) cocok dengan `wm size`/`wm density` laptop; tidak crash saat Shizuku dimatikan/dinyalakan ulang. |
 | 3 Resolusi Jalur A | dilewati | 2026-12-10 | Jalur A tidak didukung: "Game mode: 2 not supported by com.tencent.igfit". |
 | 4 Jalur B + pengaman | belum | | |
 | 5 Aplikasi latar, mode fokus, Boost & Play | belum | | |
@@ -56,3 +56,14 @@
   bisa melihat PUBG Flash (Android 11+).
 - 2026-12-10: HP memakai `log.tag=E` sehingga Log.d/i dibuang. Solusi: `adb shell setprop log.tag.HBooster V`
   (disetujui pengguna; hilang saat HP restart, jalankan ulang setelah reboot).
+- 2026-12-10 (Tahap 2): Shizuku API/provider 13.1.5 (rilis terakhir library, Sep 2023) kompatibel dengan
+  aplikasi Shizuku 13.6.0 di HP. Shizuku berjalan sebagai shell (uid 2000), server v13.
+- 2026-12-10 (Tahap 2): UserService `ShellUserService` (proses `:shell`, daemon=false). Versi UserService
+  diambil dari `lastUpdateTime` APK agar kode service tidak basi setelah reinstall.
+  `ShizukuManager.exec()` tidak pernah melempar exception: error dikembalikan sebagai ShellResult
+  (exit -1 = belum siap, -2 = error/binder putus, -3 = timeout 15 dtk).
+- 2026-12-10 (Tahap 2): layar debug sengaja hanya berisi tombol perintah baca-saja (id, wm size,
+  wm density, getprop sdk), tanpa input teks bebas.
+- 2026-12-10 (Tahap 2): aShell juga memakai Shizuku yang sama; mematikan Shizuku memutus keduanya.
+- 2026-12-10 (Tahap 2): log peristiwa Shizuku mati/nyala tidak tercatat di logcat walau uji lulus secara
+  visual (buffer crash kosong). Cek ulang keandalan log di Tahap 4.

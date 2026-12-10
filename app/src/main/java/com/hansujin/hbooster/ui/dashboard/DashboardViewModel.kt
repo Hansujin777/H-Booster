@@ -11,7 +11,9 @@ import com.hansujin.hbooster.domain.BatteryInfo
 import com.hansujin.hbooster.domain.DisplayInfo
 import com.hansujin.hbooster.domain.GameAppInfo
 import com.hansujin.hbooster.domain.RamInfo
+import com.hansujin.hbooster.domain.ShizukuStatus
 import com.hansujin.hbooster.domain.ThermalInfo
+import com.hansujin.hbooster.shell.ShizukuManager
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -28,7 +30,14 @@ data class DashboardUiState(
     val game: GameAppInfo? = null,
 )
 
-class DashboardViewModel(repo: DeviceInfoRepository) : ViewModel() {
+class DashboardViewModel(
+    repo: DeviceInfoRepository,
+    private val shizuku: ShizukuManager,
+) : ViewModel() {
+
+    val shizukuStatus: StateFlow<ShizukuStatus> = shizuku.status
+
+    fun requestShizukuPermission() = shizuku.requestPermission()
 
     val uiState: StateFlow<DashboardUiState> = combine(
         repo.displayInfo().nullable(),
@@ -49,7 +58,7 @@ class DashboardViewModel(repo: DeviceInfoRepository) : ViewModel() {
         val Factory: ViewModelProvider.Factory = viewModelFactory {
             initializer {
                 val app = this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as HBoosterApp
-                DashboardViewModel(app.container.deviceInfoRepository)
+                DashboardViewModel(app.container.deviceInfoRepository, app.container.shizukuManager)
             }
         }
     }

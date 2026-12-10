@@ -5,6 +5,8 @@
     <!-- Needed on Android 11+ to read whether PUBG Mobile Flash is installed. -->
     <queries>
         <package android:name="com.tencent.igfit" />
+        <!-- Shizuku manager app: install state and launch intent. -->
+        <package android:name="moe.shizuku.privileged.api" />
     </queries>
 
     <application
@@ -28,6 +30,15 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Required by Shizuku API (see RikkaApps/Shizuku-API README). -->
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="${applicationId}.shizuku"
+            android:enabled="true"
+            android:exported="true"
+            android:multiprocess="false"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
     </application>
 
 </manifest>
